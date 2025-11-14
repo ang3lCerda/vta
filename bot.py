@@ -2,7 +2,7 @@ import os
 import discord
 from discord.ext import commands
 from dotenv import load_dotenv
-from process_data import get_rank 
+from process_data import get_rank, get_match_history
 
 
 # Load variables from .env
@@ -31,5 +31,10 @@ async def rank(ctx, *, user: str):
         await ctx.send(f"{user} is {rank} {number} RR")
     except Exception as e:
         await ctx.send(f"Error fetching rank: {e}")
+@bot.command()
+async def matches(ctx, *, user: str):
+        number = get_match_history(user)
+        await ctx.send(f"{user} has played {number}")
+
     
 bot.run(TOKEN)
